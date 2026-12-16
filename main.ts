@@ -20,14 +20,19 @@
 
 import { mkdirSync, writeFileSync } from "node:fs";
 
+// Revision note: apology first for instant setup, then "only hostage"
+// flips the victim into an accomplice, giving one line a second turn.
 const entry =
   "Sorry I'm late, my bed staged a sit-in protest and I was the only hostage who agreed with it.";
 
 if (entry.length < 1 || entry.length > 200 || entry.trim().length === 0) {
   throw new Error(`entry must be 1-200 non-blank characters, got ${entry.length}`);
 }
-if (entry.includes("\n")) {
-  throw new Error("entry must be one line");
+if (entry.includes("\n") || entry.includes("\r")) {
+  throw new Error(`entry must be one line, got ${entry.split(/\r?\n/).length} lines`);
+}
+if (entry.includes("\u2014") || entry.includes("\u2013")) {
+  throw new Error("entry must not contain em or en dashes");
 }
 
 mkdirSync("/output", { recursive: true });
